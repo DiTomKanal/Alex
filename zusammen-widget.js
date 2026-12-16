@@ -31,7 +31,7 @@ function together(start, now) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const ms = now - start;
 
-  let next = addMonths(start, (Math.floor(months / 12) + 1) * 12);
+  const next = addMonths(start, (Math.floor(months / 12) + 1) * 12);
   const nextDay = new Date(next.getFullYear(), next.getMonth(), next.getDate());
 
   return {
@@ -45,6 +45,7 @@ function together(start, now) {
     totalSeconds: Math.floor(ms / 1000),
     nextYears: Math.floor(months / 12) + 1,
     daysToNext: Math.round((nextDay - today) / 86400000),
+    isAnniversary: months > 0 && months % 12 === 0 && anchor.getDate() === now.getDate() && anchor.getMonth() === now.getMonth(),
   };
 }
 
@@ -169,8 +170,8 @@ function buildWidget(family) {
   statTile(tiles, thousands(t.totalSeconds), "Sekunden");
   w.addSpacer(12);
   const next =
-    t.daysToNext === 0
-      ? "Heute ist euer Jahrestag ♥"
+    t.isAnniversary
+      ? "Heute ist euer " + t.years + ". Jahrestag ♥"
       : "Noch " + plural(t.daysToNext, "Tag", "Tage") + " bis zum " + t.nextYears + ". Jahrestag";
   label(w, next, 12, C.accent, "medium");
   w.addSpacer();
