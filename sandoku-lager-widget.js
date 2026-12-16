@@ -110,17 +110,24 @@ async function accessToken() {
   return (await authRequest("refresh_token", { refresh_token: s.refresh })).access;
 }
 
+// SanDoku meldet mit Benutzernamen an; intern gehört dazu eine Adresse
+// der Form benutzername@ditom.local.
+function loginEmail(input) {
+  const name = input.trim().toLowerCase();
+  return name.includes("@") ? name : name.replace(/\s+/g, ".") + "@ditom.local";
+}
+
 async function login() {
   const a = new Alert();
   a.title = "SanDoku-Anmeldung";
-  a.message = "Mit deinem SanDoku-Login anmelden. Das Passwort wird nicht gespeichert.";
-  a.addTextField("E-Mail");
+  a.message = "Mit Benutzername und Passwort wie in SanDoku anmelden. Das Passwort wird nicht gespeichert.";
+  a.addTextField("Benutzername");
   a.addSecureTextField("Passwort");
   a.addAction("Anmelden");
   a.addCancelAction("Abbrechen");
   if ((await a.presentAlert()) === -1) return false;
   try {
-    await authRequest("password", { email: a.textFieldValue(0).trim(), password: a.textFieldValue(1) });
+    await authRequest("password", { email: loginEmail(a.textFieldValue(0)), password: a.textFieldValue(1) });
     return true;
   } catch (e) {
     const err = new Alert();

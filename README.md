@@ -63,8 +63,8 @@ Zeigt, welche Artikel nachbestellt werden müssen.
 
 1. In Scriptable auf **+** tippen, den kompletten Inhalt von
    `sandoku-lager-widget.js` einfügen und das Skript z. B. „Lager“ nennen.
-2. Das Skript einmal starten (▶︎) und mit dem **SanDoku-Login** (E-Mail und
-   Passwort) anmelden. Das Passwort wird nicht gespeichert; im Schlüsselbund
+2. Das Skript einmal starten (▶︎) und mit dem **SanDoku-Login** (Benutzername
+   und Passwort) anmelden. Das Passwort wird nicht gespeichert; im Schlüsselbund
    des iPhones liegt nur das Anmelde-Token.
 3. Widget wie oben auf den Home-Bildschirm legen und bei **Script** „Lager“
    auswählen.
