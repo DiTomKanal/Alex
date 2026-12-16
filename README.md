@@ -1,9 +1,10 @@
 # iPhone-Widgets
 
-Zwei Home-Bildschirm-Widgets für die App Scriptable:
+Drei Home-Bildschirm-Widgets für die App Scriptable:
 
 - `clockin-widget.js` – Arbeitsstunden der Woche aus clockin
 - `sandoku-lager-widget.js` – Lagerbestand aus SanDoku
+- `zusammen-widget.js` – wie lange ihr schon zusammen seid
 
 ## clockin-Auswertung
 
@@ -76,3 +77,14 @@ Zeigt, welche Artikel nachbestellt werden müssen.
 - „Am Minimum“: Bestand gleich Mindestbestand.
 - Lagerwert: Bestand × Einkaufspreis; Artikel ohne hinterlegten Preis
   zählen mit 0 €.
+
+## Zusammen seit
+
+Zeigt die gemeinsame Zeit seit dem 25. September 2023: Tage insgesamt,
+Jahre · Monate · Tage und einen Zähler (Stunden : Minuten : Sekunden), der
+im Sekundentakt weiterläuft. Das große Widget zeigt zusätzlich Wochen,
+Minuten und Sekunden insgesamt (Stand der letzten Aktualisierung) und die
+Tage bis zum nächsten Jahrestag.
+
+Das Skript braucht keine Anmeldung und kein Internet. Name und Startdatum
+(auch die Uhrzeit) stehen ganz oben im Skript unter „Einstellungen“.
