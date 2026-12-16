@@ -7,7 +7,7 @@
 // Gesamtzahl der Tage und einen Zähler, der im Sekundentakt weiterläuft.
 
 // ---------- Einstellungen ----------
-const NAME = "Jill";
+const NAME = "Jil";
 // Jahr, Monat, Tag, Stunde, Minute – die Uhrzeit kannst du anpassen.
 const START = new Date(2023, 9 - 1, 25, 0, 0);
 
