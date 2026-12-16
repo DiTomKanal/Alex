@@ -1,4 +1,11 @@
-# clockin-Auswertung – iPhone-Widget
+# iPhone-Widgets
+
+Zwei Home-Bildschirm-Widgets für die App Scriptable:
+
+- `clockin-widget.js` – Arbeitsstunden der Woche aus clockin
+- `sandoku-lager-widget.js` – Lagerbestand aus SanDoku
+
+## clockin-Auswertung
 
 Home-Bildschirm-Widget für das iPhone, das die Arbeitsstunden der laufenden
 Woche live aus clockin anzeigt. Es läuft in der kostenlosen App
@@ -10,7 +17,7 @@ Woche live aus clockin anzeigt. Es läuft in der kostenlosen App
 | Mittel | zusätzlich Balken pro Wochentag (Mo–So)                             |
 | Groß   | zusätzlich die fünf Projekte mit den meisten Stunden dieser Woche   |
 
-## Einrichtung
+### Einrichtung
 
 1. **Scriptable** aus dem App Store installieren.
 2. In Scriptable oben rechts auf **+** tippen, den kompletten Inhalt von
@@ -26,7 +33,7 @@ iOS aktualisiert das Widget selbstständig, etwa alle 15–30 Minuten. Oben
 rechts steht die Uhrzeit des letzten Abrufs; ein ⚠︎ davor bedeutet, dass
 der letzte Abruf fehlschlug und der zuvor gespeicherte Stand gezeigt wird.
 
-## So wird gerechnet
+### So wird gerechnet
 
 clockin liefert Stempel-Ereignisse. Jedes Ereignis eröffnet einen Abschnitt,
 der bis zum nächsten Ereignis desselben Mitarbeiters am selben Tag dauert.
@@ -41,3 +48,31 @@ der bis zum nächsten Ereignis desselben Mitarbeiters am selben Tag dauert.
 Die Werte sind eine Auswertung der Rohstempel und können von der
 abgerechneten Zeit in clockin leicht abweichen (z. B. durch Rundungsregeln
 oder nachträgliche Korrekturen).
+
+## SanDoku-Lagerbestand
+
+Zeigt, welche Artikel nachbestellt werden müssen.
+
+| Größe  | Inhalt                                                                    |
+| ------ | ------------------------------------------------------------------------- |
+| Klein  | Anzahl Artikel unter Mindestbestand, Anzahl am Minimum, Artikelzahl       |
+| Mittel | zusätzlich die fünf knappsten Artikel mit Bestand / Mindestbestand        |
+| Groß   | zusätzlich Lagerwert, sechs knappste Artikel und die letzten Bewegungen   |
+
+### Einrichtung
+
+1. In Scriptable auf **+** tippen, den kompletten Inhalt von
+   `sandoku-lager-widget.js` einfügen und das Skript z. B. „Lager“ nennen.
+2. Das Skript einmal starten (▶︎) und mit dem **SanDoku-Login** (E-Mail und
+   Passwort) anmelden. Das Passwort wird nicht gespeichert; im Schlüsselbund
+   des iPhones liegt nur das Anmelde-Token.
+3. Widget wie oben auf den Home-Bildschirm legen und bei **Script** „Lager“
+   auswählen.
+
+### So wird gezählt
+
+- Ausgeblendete Artikel werden nicht berücksichtigt.
+- „Unter Mindestbestand“: Bestand kleiner als Mindestbestand.
+- „Am Minimum“: Bestand gleich Mindestbestand.
+- Lagerwert: Bestand × Einkaufspreis; Artikel ohne hinterlegten Preis
+  zählen mit 0 €.
