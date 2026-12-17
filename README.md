@@ -88,3 +88,6 @@ Tage bis zum nächsten Jahrestag.
 
 Das Skript braucht keine Anmeldung und kein Internet. Name und Startdatum
 (auch die Uhrzeit) stehen ganz oben im Skript unter „Einstellungen“.
+
+`zusammen-kirsten-widget.js` ist dasselbe Widget für Kirsten und Thomas
+(seit dem 30. August 2002).
